@@ -1,11 +1,14 @@
 {
   "name": "mtd",
   "version": "1.0.0",
-  "description": "Floating overlay tool",
+  "description": "Floating overlay tool — quick screenshot, screen recording, notes",
+  "author": "RefinedBits",
   "main": "electron/main.js",
   "scripts": {
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "vite build && electron-builder",
+    "build:vite": "vite build",
+    "dist": "vite build && electron-builder",
+    "release": "vite build && electron-builder --publish always",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -22,11 +25,36 @@
     "react-dom": "^18.3.1"
   },
   "build": {
-    "appId": "com.mtd.app",
+    "appId": "com.refinedbits.mtd",
     "productName": "MTD",
-    "win": {
-      "target": "nsis"
+    "directories": {
+      "output": "release"
     },
-    "files": ["dist/**/*", "electron/**/*"]
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MTD"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "RefinedBits",
+      "repo": "MTD"
+    }
   }
 }
