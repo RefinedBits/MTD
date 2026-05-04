@@ -1,0 +1,32 @@
+{
+  "name": "mtd",
+  "version": "1.0.0",
+  "description": "Floating overlay tool",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vite build && electron-builder",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "vite": "^5.4.0",
+    "wait-on": "^8.0.0"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.mtd.app",
+    "productName": "MTD",
+    "win": {
+      "target": "nsis"
+    },
+    "files": ["dist/**/*", "electron/**/*"]
+  }
+}
