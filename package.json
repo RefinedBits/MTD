@@ -54,7 +54,8 @@
     "publish": {
       "provider": "github",
       "owner": "RefinedBits",
-      "repo": "MTD"
+      "repo": "MTD",
+      "releaseType": "release"
     }
   }
 }
